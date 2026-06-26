@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسالة لكِ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Cairo",sans-serif;
+}
+
+body{
+background:#050505;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 15% 20%,#ffffff 1px,transparent 2px),
+radial-gradient(circle at 80% 30%,#ffffff 1px,transparent 2px),
+radial-gradient(circle at 60% 80%,#ffffff 1px,transparent 2px),
+radial-gradient(circle at 35% 60%,#ffffff 1px,transparent 2px);
+opacity:.4;
+animation:stars 20s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-200px);}
+}
+
+.card{
+position:relative;
+z-index:2;
+width:90%;
+max-width:600px;
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+backdrop-filter:blur(12px);
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+line-height:2;
+color:#ddd;
+margin-bottom:35px;
+}
+
+button{
+padding:16px 45px;
+border:none;
+border-radius:40px;
+font-size:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.progress{
+margin-top:35px;
+height:8px;
+background:#333;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress div{
+height:100%;
+width:0%;
+background:white;
+}
+
+.time{
+margin-top:10px;
+display:flex;
+justify-content:space-between;
+font-size:15px;
+color:#bbb;
+}
+
+#end{
+display:none;
+margin-top:35px;
+font-size:22px;
+line-height:2;
+}
+
+audio{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>لديّ شيء أود قوله لكِ</h1>
+
+<p>
+قبل أن تضغطي على زر التشغيل...
+أتمنى أن تسمعي الرسالة حتى النهاية.
+</p>
+
+<button id="play">
+ابدئي الاستماع
+</button>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<div class="time">
+<span id="current">0:00</span>
+<span id="duration">0:00</span>
+</div>
+
+<div id="end">
+شكراً لأنكِ منحتِ هذه الدقائق من وقتك.
+<br><br>
+أتمنى أن تبقى هذه الرسالة ذكرى جميلة.
+</div>
+
+<audio id="audio" src="voice.mp3"></audio>
+
+</div>
+
+<script>
+
+const audio=document.getElementById("audio");
+const play=document.getElementById("play");
+const bar=document.getElementById("bar");
+const current=document.getElementById("current");
+const duration=document.getElementById("duration");
+const end=document.getElementById("end");
+
+function t(x){
+let m=Math.floor(x/60);
+let s=Math.floor(x%60);
+if(s<10)s="0"+s;
+return m+":"+s;
+}
+
+audio.onloadedmetadata=()=>{
+duration.innerHTML=t(audio.duration);
+};
+
+play.onclick=()=>{
+audio.play();
+play.disabled=true;
+play.innerHTML="جاري التشغيل...";
+};
+
+audio.ontimeupdate=()=>{
+bar.style.width=(audio.currentTime/audio.duration*100)+"%";
+current.innerHTML=t(audio.currentTime);
+};
+
+audio.onended=()=>{
+end.style.display="block";
+play.innerHTML="انتهت الرسالة";
+};
+
+</script>
+
+</body>
+</html>
